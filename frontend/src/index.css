@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Alumni";
+  src: url("./assets/fonts/AlumniSansSC-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Anton";
+  src: url("./assets/fonts/Anton-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BebasNeue";
+  src: url("./assets/fonts/BebasNeue-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("./assets/fonts/Oswald-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+}
+
+@theme {
+  --font-alumni: "Alumni", sans-serif;
+  --font-anton: "Anton", sans-serif;
+  --font-bebas: "BebasNeue", sans-serif;
+  --font-oswald: "Oswald", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+}
+
+body{
+    font-family: inter;
+    font-weight: 400;
+}

@@ -1,0 +1,115 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model user {
+  id                     Int            @id @default(autoincrement())
+  username               String         @unique
+  password               String
+  displayName            String?
+  profileImage           Bytes?
+  profileImageMimeType   String?
+  bio                    String?        @db.VarChar(300)
+  createdAt              DateTime       @default(now())
+  lastActiveAt           DateTime       @default(now())
+  receivedFriendRequests friendship[]   @relation("receivedFriendRequests")
+  sentFriendRequests     friendship[]   @relation("sentFriendRequests")
+  isVerified              Boolean        @default(false)
+  profilePrs              profilePr[]
+  workouts                workout[]
+  galleryPosts            galleryPost[]
+  refreshTokens           refreshToken[]
+}
+
+model workout {
+  id        Int              @id @default(autoincrement())
+  name      String
+  userId    Int
+  exercises exercise[]
+  sessions  workoutSession[]
+  user      user             @relation(fields: [userId], references: [id])
+}
+
+model workoutSession {
+  id        Int      @id @default(autoincrement())
+  workoutId Int
+  createdAt DateTime @default(now())
+
+  workout workout      @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  sets    workoutSet[]
+}
+
+model exercise {
+  id         Int          @id @default(autoincrement())
+  name       String
+  workoutId  Int
+  workout    workout      @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  sets       workoutSet[]
+}
+
+model workoutSet {
+  id         Int      @id @default(autoincrement())
+  exerciseId Int
+  sessionId  Int
+  weight     Float
+  reps       Int
+  createdAt  DateTime @default(now())
+
+  exercise exercise       @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  session  workoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model friendship {
+  id          Int      @id @default(autoincrement())
+  requesterId Int
+  receiverId  Int
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  receiver    user     @relation("receivedFriendRequests", fields: [receiverId], references: [id])
+  requester   user     @relation("sentFriendRequests", fields: [requesterId], references: [id])
+
+  @@unique([requesterId, receiverId])
+}
+
+model profilePr {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  exerciseName String
+  weight       Float
+  unit         String   @default("kg") // "kg" | "lb"
+  reps         Int
+  slot         Int      // 1-5, maps to pr1..pr5 image position
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, slot])
+}
+
+model galleryPost {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  image     Bytes
+  mimeType  String
+  createdAt DateTime @default(now())
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model refreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
