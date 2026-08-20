@@ -19,7 +19,7 @@ async function bootstrap() {
   app.enableCors({
   origin: [
     'http://localhost:5173',
-    'https://nyx-2xls.vercel.app',
+    'https://nyx-smoky.vercel.app',
   ],
   credentials: true,
 });
