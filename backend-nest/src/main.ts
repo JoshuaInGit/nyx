@@ -17,11 +17,14 @@ async function bootstrap() {
   app.use(cookieParser());
 
   app.enableCors({
-    origin: 'http://localhost:5173',
-    credentials: true,
-  });
+  origin: [
+    'http://localhost:5173',
+    'https://nyx-2xls.vercel.app',
+  ],
+  credentials: true,
+});
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 
 bootstrap();
