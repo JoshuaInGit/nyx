@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function authHeaders() {
   const token = localStorage.getItem('accessToken');
@@ -147,7 +147,7 @@ export async function getWorkouts() {
   const token = localStorage.getItem('accessToken');
 
   const response = await fetch(
-    'http://localhost:3000/workout',
+    `${API_URL}/workout`,
     {
       method: 'GET',
       headers: {
@@ -165,7 +165,6 @@ export async function getWorkouts() {
   }
 
   return data;
-  
 }
 export async function createWorkoutSession(
   workoutId: number,
