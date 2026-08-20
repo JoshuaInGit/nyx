@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import Background from '../../assets/Background_img.png';
 import Name from '../../assets/brand.png';
 import { Eye, EyeOff } from 'lucide-react';
 import { login, register } from '../../api/auth';
